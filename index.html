@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yalla Likhitha | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #121826;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .btn-sm {
+      background: var(--accent-soft);
+      color: var(--accent) !important;
+      border: 1px solid var(--accent);
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .btn-sm:hover {
+      background: var(--accent);
+      color: var(--bg) !important;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 5rem;
+    }
+
+    /* Hero */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .hero-bio {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Section Headings */
+    .section-tag {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+      width: fit-content;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+    }
+
+    .card-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills list */
+    .skill-list {
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .skill-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Education & Leadership */
+    .edu-item {
+      border-left: 2px solid var(--accent);
+      padding-left: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .edu-item h4 {
+      font-size: 1.05rem;
+    }
+
+    .edu-item span {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .edu-item p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0.2rem 0 0;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.25rem;
+      text-align: center;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0.5rem auto 1.5rem;
+    }
+
+    .contact-meta {
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.75rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">likhi.dev</a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#hackathons">SIH 2026</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a href="https://drive.google.com/file/d/1HU6Fws0RJBdzxJRjmlnPcH0EMIC725_D/view?usp=sharing" target="_blank" class="btn-sm">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="status-badge">
+        <span class="dot"></span> Open to Data Analyst Internships
+      </div>
+      <h1>Hi, I’m <span>Yalla Likhitha</span></h1>
+      <p class="hero-sub">B.Tech 2nd Year – CSE (Data Science) | Aspiring Data Analyst</p>
+      <p class="hero-bio">
+        Engineering student with a strong foundation in C programming, data structures, and applied mathematics,
+        passionate about turning complex technical concepts into practical, well-structured solutions.
+        Experienced in systematic research and design, including developing the architecture and literature review
+        for a Smart Mobile Medical-Waste Collection and Segregation System (SIH26115).
+      </p>
+      <div class="cta-group">
+        <a href="https://drive.google.com/file/d/1HU6Fws0RJBdzxJRjmlnPcH0EMIC725_D/view?usp=sharing" target="_blank" class="btn btn-primary">View / Download Resume</a>
+        <a href="https://github.com/yallalikhitha" target="_blank" class="btn btn-outline">GitHub</a>
+        <a href="https://www.linkedin.com/in/yalla-likhitha-4ba698456?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </section>
+
+    <!-- 01 / Projects -->
+    <section id="projects">
+      <div class="section-tag">01 / Live Deployments &amp; Projects</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-desc">Live web utilities and ongoing development work.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <span class="card-badge">Campus Utility • Live Web App</span>
+            <h3>College Digital Announcements Portal</h3>
+            <p>
+              A live digital announcement web platform built to streamline campus communication.
+              Enables real-time publishing and easy access to verified college updates from any device.
+            </p>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">GitHub Pages</span>
+            </div>
+          </div>
+          <a href="https://durgagovind1443.github.io/digital-announcements/" target="_blank" class="card-link">Launch Live Site →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-badge">In Progress</span>
+            <h3>Upcoming Data Analytics Projects</h3>
+            <p>
+              Currently building hands-on Data Science and Analytics projects using Python,
+              data structures, and web technologies to solve real-world problems.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">C Programming</span>
+              <span class="tag">Data Structures</span>
+            </div>
+          </div>
+          <a href="https://github.com/yallalikhitha" target="_blank" class="card-link">Follow on GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Hackathons -->
+    <section id="hackathons">
+      <div class="section-tag">02 / Hackathon Architecture</div>
+      <h2 class="section-title">Smart India Hackathon (SIH) 2026</h2>
+      <p class="section-desc">Team: Messy Ones • Click to open presentation PDFs</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <span class="card-badge">PS ID: SIH26115 • MedTech</span>
+            <h3>Smart Mobile Medical-Waste Collection &amp; Segregation System</h3>
+            <p>
+              Systematic research, comparative literature review, and system architecture design
+              for a safe, traceable biomedical waste collection and segregation workflow.
+            </p>
+            <div class="tags">
+              <span class="tag">System Architecture</span>
+              <span class="tag">Literature Review</span>
+              <span class="tag">Data Analysis</span>
+            </div>
+          </div>
+          <a href="https://drive.google.com/file/d/1kkNcWg2-9cpUNbiZ4oByIokqK3AUoUYj/view?usp=drivesdk" target="_blank" class="card-link">Open Pitch Deck (PDF) →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-badge">PS ID: SIH26248 • Software</span>
+            <h3>Smart India Hackathon – Problem Statement SIH26248</h3>
+            <p>
+              Collaborative hackathon presentation and software solution architecture
+              developed by Team Messy Ones for Smart India Hackathon 2026.
+            </p>
+            <div class="tags">
+              <span class="tag">Problem Solving</span>
+              <span class="tag">AI-Assisted Workflow</span>
+              <span class="tag">Rapid Prototyping</span>
+            </div>
+          </div>
+          <a href="https://drive.google.com/file/d/1v14izGNalVdN1QU-uWrpKn2tJ_YIXZL2/view?usp=drivesdk" target="_blank" class="card-link">Open Pitch Deck (PDF) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Skills -->
+    <section id="skills">
+      <div class="section-tag">03 / Capabilities</div>
+      <h2 class="section-title">Technical Stack &amp; Workflow</h2>
+      <p class="section-desc">Core programming languages, web technologies, and development tools.</p>
+
+      <div class="grid-4">
+        <div class="card">
+          <h3>Languages</h3>
+          <ul class="skill-list">
+            <li>• C Programming</li>
+            <li>• Python</li>
+            <li>• JavaScript</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Web &amp; Databases</h3>
+          <ul class="skill-list">
+            <li>• HTML5</li>
+            <li>• CSS3</li>
+            <li>• Firebase</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Tools &amp; Platforms</h3>
+          <ul class="skill-list">
+            <li>• Git &amp; GitHub Pages</li>
+            <li>• VS Code</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Workflow &amp; Strengths</h3>
+          <ul class="skill-list">
+            <li>• AI-Assisted Development</li>
+            <li>• Rapid Prototyping</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Education & Leadership -->
+    <section id="education">
+      <div class="section-tag">04 / Background</div>
+      <h2 class="section-title">Education &amp; Achievements</h2>
+      <p class="section-desc">Academic milestones and hackathon accomplishments.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Academic Background</h3>
+          <div style="margin-top: 1rem;">
+            <div class="edu-item">
+              <h4>B.Tech – CSE (Data Science)</h4>
+              <span>2025 – 2029</span>
+              <p>Avanthi Institute of Engineering &amp; Technology, Makavarapalam • CGPA: 7.89</p>
+            </div>
+            <div class="edu-item">
+              <h4>Intermediate (Class XII – BIEAP)</h4>
+              <span>2025</span>
+              <p>Rishi Junior College • 721 / 1000</p>
+            </div>
+            <div class="edu-item">
+              <h4>Secondary School (Class X – SSC)</h4>
+              <span>2023</span>
+              <p>ZPH School • 485 / 600</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Leadership &amp; Achievements</h3>
+          <ul class="skill-list" style="margin-top: 1rem; font-size: 0.95rem;">
+            <li style="margin-bottom: 1.2rem;">
+              <strong style="color: var(--text);">Avanthi College Internal Hackathon</strong><br />
+              Secured <strong>7th place among 50 teams</strong> as a member of Team <strong>Messy Ones</strong>.
+            </li>
+            <li>
+              <strong style="color: var(--text);">Smart India Hackathon (SIH) 2026</strong><br />
+              Developed solutions and presentation decks for two problem statements: <strong>SIH26115</strong> and <strong>SIH26248</strong>.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Contact -->
+    <section id="contact">
+      <div class="section-tag">05 / Connect</div>
+      <div class="contact-box">
+        <h2 class="section-title">Let’s Work Together</h2>
+        <p>Looking for a dedicated Data Analyst intern? Reach out directly via Email or WhatsApp—one click opens the app right away.</p>
+        <div class="cta-group" style="justify-content: center;">
+          <a href="mailto:yallalikhitha319@gmail.com" class="btn btn-primary">Open Email App</a>
+          <a href="https://wa.me/918179340273" target="_blank" class="btn btn-outline">Chat on WhatsApp</a>
+          <button onclick="copyEmail()" id="copyBtn" class="btn btn-outline">Copy Email</button>
+        </div>
+        <div class="contact-meta">
+          <span id="emailText">yallalikhitha319@gmail.com</span> • +91 81793 40273 • Narsipatnam, Andhra Pradesh
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Yalla Likhitha (likhi.dev). Built with AI-Assisted Workflows &amp; Deployed on GitHub Pages.
+  </footer>
+
+  <script>
+    function copyEmail() {
+      const email = document.getElementById('emailText').innerText;
+      navigator.clipboard.writeText(email).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.innerText = 'Email Copied!';
+        setTimeout(() => { btn.innerText = 'Copy Email'; }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
